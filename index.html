@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Politics of Quiet | Tibang Liu</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. Core Variables --- */
+        :root {
+            --bg-color: #0F1115;
+            --card-bg: #161920;
+            --text-main: #EAEAEA;
+            --text-muted: #9CA3AF;
+            --accent: #D4AF37;
+            --danger: #ef4444;
+            --success: #10b981;
+            --border: rgba(255, 255, 255, 0.1);
+            
+            --font-serif: 'Bodoni Moda', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.7;
+            font-size: 16px;
+            position: relative;
+        }
+
+        /* Texture Overlay */
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- 2. Navigation --- */
+        nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(15, 17, 21, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-brand {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .nav-menu { display: flex; gap: 2.5rem; }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-link span { font-size: 0.6rem; opacity: 0.5; margin-bottom: 4px; } 
+        .nav-link b { font-weight: 500; }
+        .nav-link:hover, .nav-link.active { color: var(--text-main); }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: -24px; width: 100%; height: 2px; background: var(--accent); box-shadow: 0 0 10px var(--accent); transition: width 0.3s ease;
+        }
+        
+        .cta-button {
+            border: 1px solid var(--text-main);
+            padding: 0.6rem 1.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        .cta-button:hover { background: var(--text-main); color: var(--bg-color); }
+
+        /* --- 3. Layout & Typography --- */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 7rem 0; border-bottom: 1px solid var(--border); }
+        .grid-split { display: grid; grid-template-columns: 1fr 0.9fr; gap: 5rem; align-items: start; }
+
+        h1 { font-family: var(--font-serif); font-size: clamp(3rem, 7vw, 4.5rem); line-height: 1.1; margin-bottom: 2rem; }
+        h2 { font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-main); }
+        .section-label { display: block; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); font-size: 0.75rem; margin-bottom: 1rem; font-family: var(--font-sans); }
+        .subtitle { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; border-left: 2px solid var(--accent); padding-left: 1.5rem; margin-bottom: 2rem; }
+        p { margin-bottom: 1.5rem; color: #B0B3B8; font-weight: 300; }
+        
+        /* Hyperlink Style */
+        .text-link { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--text-muted); transition: all 0.3s; cursor: pointer; }
+        .text-link:hover { color: var(--accent); border-bottom-color: var(--accent); background: rgba(212, 175, 55, 0.1); }
+
+        .citation-tag { font-size: 0.65rem; color: var(--accent); border: 1px solid rgba(212, 175, 55, 0.3); padding: 2px 8px; border-radius: 50px; vertical-align: middle; margin-left: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .info-card { background: var(--card-bg); padding: 2.5rem; border: 1px solid var(--border); margin-top: 1.5rem; position: relative; }
+        .stat-highlight { font-family: var(--font-serif); font-size: 3.5rem; color: var(--accent); line-height: 1; display: block; margin-bottom: 0.5rem; }
+        .quote-block { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.4; color: var(--text-main); margin-bottom: 1rem; font-style: italic; }
+
+        /* --- POINT 1: RING LAYOUT (Card Style) --- */
+        .ring-container {
+            position: relative;
+            width: 100%;
+            height: 400px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.03) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .ring-center-text { position: absolute; text-align: center; z-index: 1; }
+        .ring-center-text span { font-size: 0.7rem; color: var(--danger); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 5px; }
+        .ring-center-text h4 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--text-main); line-height: 1; margin: 0; }
+
+        .step-card {
+            position: absolute; width: 130px; background: var(--card-bg); border: 1px solid var(--border); padding: 1rem; text-align: center; border-radius: 8px; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.2); z-index: 2;
+        }
+        .step-card:hover { transform: translateY(-5px) scale(1.05); border-color: var(--text-muted); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+        .step-card.failure { border-color: var(--danger); background: rgba(239, 68, 68, 0.05); }
+
+        .icon { font-size: 1.5rem; margin-bottom: 0.5rem; display: block;}
+        .text { font-size: 0.75rem; font-weight: 600; color: var(--text-main); display: block; line-height: 1.2;}
+        .subtext { font-size: 0.6rem; color: var(--danger); display: block; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .pos-top { top: 0; left: 50%; transform: translateX(-50%); }
+        .pos-right { top: 50%; right: 0; transform: translateY(-50%); }
+        .pos-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+        .pos-left { top: 50%; left: 0; transform: translateY(-50%); }
+
+        .ring-arrow { position: absolute; font-size: 1.2rem; color: var(--text-muted); opacity: 0.5; }
+        .arrow-tr { top: 20%; right: 20%; transform: rotate(45deg); }
+        .arrow-br { bottom: 20%; right: 20%; transform: rotate(135deg); }
+        .arrow-bl { bottom: 20%; left: 20%; transform: rotate(225deg); }
+        .arrow-tl { top: 20%; left: 20%; transform: rotate(315deg); }
+
+
+        /* --- POINT 3: ENHANCED CHART --- */
+        .chart-container {
+            display: flex; align-items: flex-end; justify-content: center; gap: 4rem; height: 300px; padding: 20px 0; position: relative; border-bottom: 1px solid var(--border);
+        }
+
+        .bar-group { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 80px; position: relative; }
+
+        .bar-visual {
+            width: 100%; border-radius: 6px 6px 0 0; position: relative; cursor: pointer; transition: filter 0.3s ease; display: flex; justify-content: center;
+        }
+        .bar-visual:hover { filter: brightness(1.2); }
+
+        .bar-inaction { height: 0; background: #333; animation: growInaction 1.5s forwards ease-out; }
+        .bar-fixing { height: 0; background: var(--accent); animation: growFixing 1.5s forwards 0.5s ease-out; }
+
+        @keyframes growInaction { to { height: 90%; } }
+        @keyframes growFixing { to { height: 30%; } }
+
+        .bar-label-top { position: absolute; top: -30px; font-weight: bold; color: var(--text-main); font-family: var(--font-serif); }
+        .axis-label { margin-top: 15px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); text-align: center; white-space: nowrap; }
+
+        /* HOVER TOOLTIPS */
+        .custom-tooltip {
+            position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(10px); background: rgba(0, 0, 0, 0.95); color: #fff; padding: 12px; border-radius: 6px; font-size: 0.75rem; width: 140px; text-align: left; opacity: 0; visibility: hidden; transition: all 0.3s ease; border: 1px solid var(--border); pointer-events: none; z-index: 10; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .custom-tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: rgba(0,0,0,0.95) transparent transparent transparent; }
+        .bar-visual:hover .custom-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-10px); }
+        .tooltip-row { display: flex; justify-content: space-between; margin-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 2px;}
+        .tooltip-row span:last-child { font-weight: bold; color: var(--text-main); }
+
+        /* SAVINGS BRACKET */
+        .savings-bracket {
+            height: 60%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; left: 50%; transform: translateX(-50%); top: 10%; opacity: 0; animation: fadeIn 1s forwards 1.5s;
+        }
+        .dashed-line { width: 1px; flex-grow: 1; background: repeating-linear-gradient(to bottom, var(--success) 0, var(--success) 5px, transparent 5px, transparent 10px); }
+        .savings-text {
+            border: 1px solid var(--success); color: var(--success); padding: 6px 12px; border-radius: 50px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; background: rgba(16, 185, 129, 0.1); margin: 5px 0; white-space: nowrap;
+        }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* Audio Player Styles */
+        .audio-visualizer { display: flex; align-items: center; gap: 3px; height: 40px; margin-top: 1rem; opacity: 0.5; transition: opacity 0.3s; }
+        .audio-visualizer.playing { opacity: 1; }
+        .bar { width: 4px; background: var(--accent); height: 10%; transition: height 0.2s; }
+        .audio-visualizer.playing .bar { animation: sound 1s infinite ease-in-out; }
+        @keyframes sound { 0% { height: 10%; } 50% { height: 100%; } 100% { height: 10%; } }
+        
+        #playBtn { cursor: pointer; font-size: 0.7rem; text-transform: uppercase; border: 1px solid var(--text-muted); padding: 5px 15px; border-radius: 20px; color: var(--text-muted); transition: all 0.3s; display: inline-block; }
+        #playBtn:hover { border-color: var(--danger); color: var(--danger); }
+
+        /* Footer Links */
+        .footer-link { color: var(--text-muted); text-decoration: none; border-bottom: 1px dotted var(--text-muted); transition: color 0.3s; margin: 0 5px; }
+        .footer-link:hover { color: var(--accent); border-color: var(--accent); }
+
+        @media (max-width: 850px) {
+            .grid-split { grid-template-columns: 1fr; gap: 3rem; }
+            .nav-menu { display: none; } 
+            h1 { font-size: 3rem; }
+            .ring-container { height: auto; background: none; flex-direction: column; border-radius: 0; margin-top: 0; }
+            .ring-center-text { position: relative; margin-bottom: 2rem; }
+            .step-card { position: relative; margin: 0.5rem 0; width: 100%; top: auto; left: auto; right: auto; bottom: auto; transform: none; }
+            .step-card:hover { transform: translateY(-2px); }
+            .ring-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texture-overlay"></div>
+
+    <nav>
+        <a href="#" class="nav-brand">The Politics of Quiet</a>
+        <div class="nav-menu">
+            <a href="#home" class="nav-link active"><span>Inquiry</span><b>Home</b></a>
+            <a href="#costs" class="nav-link"><span>Evidence</span><b>Health & Edu</b></a>
+            <a href="#politics" class="nav-link"><span>Analysis</span><b>Politics</b></a>
+            <a href="#casestudy" class="nav-link"><span>Field Work</span><b>Case Study</b></a>
+            <a href="#solution" class="nav-link"><span>Proposal</span><b>Solution</b></a>
+        </div>
+        <a href="#solution" class="cta-button">View Proposal</a>
+    </nav>
+
+    <header id="home" style="min-height: 90vh; display: flex; align-items: center; padding-top: 80px;">
+        <div class="container">
+            <h1>Why Noise Laws<br><i style="color: var(--text-muted);">Are Not Enough.</i></h1>
+            <div class="grid-split">
+                <div>
+                    <p class="subtitle">"We have the laws and the technology, so why is our city still so loud?"</p>
+                    <p>As working from home becomes the norm, our homes have become our offices. Yet, current laws and personal soundproofing are failing to protect our right to a quiet environment.</p>
+                    
+                    <div style="margin-top: 2rem; display: flex; align-items: center; gap: 1rem;">
+                        <a href="#solution" style="background: var(--text-main); color: var(--bg-color); padding: 0.8rem 1.5rem; text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem;">
+                            Read Proposal
+                        </a>
+                        <a href="#" style="border: 1px solid var(--text-muted); color: var(--text-muted); padding: 0.8rem 1.5rem; text-decoration: none; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; display: flex; align-items: center; gap: 8px;">
+                            <span style="font-size: 1rem;">⬇</span> Policy Brief (PDF)
+                        </a>
+                    </div>
+                </div>
+                <div style="text-align: right; display: flex; flex-direction: column; justify-content: flex-end; height: 100%;">
+                     <div style="border-top: 1px solid var(--border); padding-top: 1rem; display: inline-block; text-align: left;">
+                        <span style="display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">Author</span>
+                        <span style="color: var(--text-main);">Tibang Liu</span>
+                        <span style="display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); margin-top: 10px;">Course</span>
+                        <span style="color: var(--text-main);">WRIT 1301</span>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="costs">
+        <div class="container">
+            <span class="section-label">01. The True Cost</span>
+            <h2>Health & Education Crisis</h2>
+            <div class="grid-split">
+                <div>
+                    <h3>The Public Health Burden</h3>
+                    <p>Research by <a href="https://doi.org/10.26650/JGEOG2023-1276043" class="text-link" target="_blank">Samuel, Yakubu, & Durowoju (2023)</a> confirms that chronic exposure to urban noise is a direct cause of <strong>hypertension</strong> and sleep fragmentation.</p>
+                    <h3 style="margin-top: 3rem;">The Education Gap</h3>
+                    <p>In the "P.S. 98 Study," <a href="https://doi.org/10.4103/1463-1741.59994" class="text-link" target="_blank">Dr. Arline Bronzaft (2010)</a> found that students in classrooms facing noisy train tracks were <strong>one full year behind</strong> in reading scores compared to their peers on the quiet side.</p>
+                </div>
+                <div>
+                    <div class="info-card">
+                        <span style="text-transform: uppercase; font-size: 0.7rem; color: var(--text-muted);">Bronzaft (2010) Findings</span>
+                        <span class="stat-highlight">-1.0 Year</span>
+                        <p style="font-size: 0.85rem; margin: 0; color: var(--text-main);">Lag in reading comprehension.</p>
+                        <div style="margin-top: 1rem; height: 4px; width: 100%; background: #333; border-radius: 2px;">
+                            <div style="height: 100%; width: 60%; background: var(--danger);"></div>
+                        </div>
+                        <span style="font-size: 0.65rem; color: var(--text-muted); display: block; margin-top: 5px;">Gap vs. National Average</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="politics">
+        <div class="container">
+            <span class="section-label">02. The Diagnosis</span>
+            <h2>The Cycle of Failure</h2>
+
+            <div class="grid-split">
+                <div style="order: 2;">
+                    <div style="border-left: 3px solid var(--accent); padding-left: 2rem;">
+                        <div class="quote-block">"The problem is not the technology (the 'way'), but the political 'will'."</div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">— <a href="https://doi.org/10.4103/1463-1741.59994" class="text-link" target="_blank">Arline Bronzaft (2010)</a></span>
+                    </div>
+
+                    <div class="ring-container">
+                        <div class="ring-center-text">
+                            <span>The Problem</span>
+                            <h4>Sound<br>Politics</h4>
+                        </div>
+
+                        <div class="step-card pos-top">
+                            <span class="icon">🔊</span>
+                            <span class="text">Noise</span>
+                            <span class="subtext">Violation</span>
+                        </div>
+                        <div class="step-card pos-right">
+                            <span class="icon">📞</span>
+                            <span class="text">Report</span>
+                            <span class="subtext">Citizen Calls</span>
+                        </div>
+                        <div class="step-card pos-bottom failure">
+                            <span class="icon">⚠️</span>
+                            <span class="text">Delay</span>
+                            <span class="subtext">Bureaucracy</span>
+                        </div>
+                        <div class="step-card pos-left">
+                            <span class="icon">🛑</span>
+                            <span class="text">No Action</span>
+                            <span class="subtext">Failure</span>
+                        </div>
+
+                        <div class="ring-arrow arrow-tr">→</div>
+                        <div class="ring-arrow arrow-br">↓</div>
+                        <div class="ring-arrow arrow-bl">←</div>
+                        <div class="ring-arrow arrow-tl">↑</div>
+                    </div>
+                    
+                    <p style="text-align: center; font-size: 0.75rem; margin-top: 1rem; color: var(--text-muted);">
+                        The administrative loop of "Sound-Politics" (<a href="https://doi.org/10.1086/697062" class="text-link" target="_blank">Cardoso, 2018</a>).
+                    </p>
+                </div>
+
+                <div style="order: 1;">
+                    <p>If the technology exists to fix noise, why do laws fail? <a href="https://doi.org/10.1086/697062" class="text-link" target="_blank">Cardoso (2018)</a> defines this as <strong>"Sound-Politics."</strong></p>
+                    <p>The government's complaint process is bureaucratic and slow. Furthermore, citizens are often <strong>afraid to report</strong> violations to the police, fearing retaliation. Laws exist on paper, but enforcement is paralyzed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="casestudy" style="background: #0c0e11;">
+        <div class="container">
+            <span class="section-label" style="color: #fff;">03. Case Study</span>
+            <h2>Minneapolis Case Study:<br>The Kollege Klub Intersection</h2>
+
+            <div class="grid-split">
+                <div>
+                    <p>Primary observation conducted near the Kollege Klub (Friday Night, 10 PM - 2 AM).</p>
+                    <h3 style="margin-top: 2rem;">Finding: The Dual Threat</h3>
+                    <ul style="list-style: none; padding: 0; color: #ccc;">
+                        <li style="margin-bottom: 1.5rem;">
+                            <strong style="color: var(--text-main);">1. Commercial Noise (The Bar)</strong><br>
+                            Sustained noise levels at <strong style="color: var(--accent);">82-85 dB</strong> constant drone.
+                        </li>
+                        <li>
+                            <strong style="color: var(--text-main);">2. Traffic Noise (Street Racers)</strong><br>
+                            Intermittent spikes reaching <strong style="color: var(--danger);">108 dB</strong>.
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="info-card">
+                        <span style="text-transform: uppercase; font-size: 0.7rem; color: var(--danger); letter-spacing: 1px;">Primary Source Evidence</span>
+                        <h4 style="margin-top: 0.5rem; font-family: var(--font-serif); font-size: 1.5rem;">Audio Sample #1</h4>
+                        
+                        <div style="display: inline-block; background: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); padding: 2px 8px; border-radius: 4px; font-size: 0.6rem; color: var(--danger); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">
+                            ⚠️ Warning: Loud Volume (108 dB)
+                        </div>
+
+                        <p style="font-size: 0.8rem; color: var(--text-muted);">Captured at 11:45 PM. Peak: 108 dB (Street Racing).</p>
+                        
+                        <div class="audio-visualizer" id="visualizer">
+                            <div class="bar" style="animation-duration: 0.5s"></div>
+                            <div class="bar" style="animation-duration: 0.7s"></div>
+                            <div class="bar" style="animation-duration: 0.4s"></div>
+                            <div class="bar" style="animation-duration: 0.6s"></div>
+                            <div class="bar" style="animation-duration: 0.8s"></div>
+                            <div class="bar" style="animation-duration: 0.5s; background: var(--danger); height: 100%;"></div> 
+                            <div class="bar" style="animation-duration: 0.6s"></div>
+                            <div class="bar" style="animation-duration: 0.4s"></div>
+                            <div class="bar" style="animation-duration: 0.7s"></div>
+                            <div class="bar" style="animation-duration: 0.5s"></div>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <div id="playBtn" onclick="toggleAudio()">Play Audio</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solution" style="border-bottom: none;">
+        <div class="container">
+            <span class="section-label">04. Strategic Proposal</span>
+            <h2>A Business Decision</h2>
+
+            <div class="grid-split">
+                <div>
+                    <p>We propose to the Minneapolis City Council that noise reduction be viewed not as an expense, but as a fiscal investment.</p>
+                    <h3 style="margin-top: 2rem; font-size: 1.5rem;">Cooperation Over Punishment</h3>
+                    <p>Adopting the <a href="https://doi.org/10.1121/10.0023229" class="text-link" target="_blank">Hong Kong model (Chung & To, 2023)</a>, the city should provide operational guides for businesses, fostering voluntary compliance.</p>
+                </div>
+
+                <div>
+                    <div class="info-card" style="border-color: var(--success); background: linear-gradient(180deg, #161920 0%, #101f1a 100%);">
+                        <h4 style="margin-bottom: 2rem; font-family: var(--font-serif); font-size: 1.4rem; color: var(--text-main);">Return on Investment</h4>
+                        
+                        <div class="chart-container">
+                            <div class="bar-group">
+                                <div class="bar-visual bar-inaction">
+                                    <span class="bar-label-top">$$$</span>
+                                    <div class="custom-tooltip">
+                                        <strong>Cost of Inaction</strong><br>
+                                        <div class="tooltip-row"><span>Health</span><span>High Risk</span></div>
+                                        <div class="tooltip-row"><span>Maint.</span><span>Frequent</span></div>
+                                        <span style="font-size: 0.6rem; opacity: 0.7;">(High Long-term Liability)</span>
+                                    </div>
+                                </div>
+                                <span class="axis-label">Status Quo</span>
+                            </div>
+
+                            <div class="savings-bracket">
+                                <div class="dashed-line"></div>
+                                <span class="savings-text">Projected Savings</span>
+                                <div class="dashed-line"></div>
+                            </div>
+
+                            <div class="bar-group">
+                                <div class="bar-visual bar-fixing">
+                                    <span class="bar-label-top">$</span>
+                                    <div class="custom-tooltip">
+                                        <strong>Investment</strong><br>
+                                        <div class="tooltip-row"><span>Plan</span><span>Guides</span></div>
+                                        <div class="tooltip-row"><span>Type</span><span>One-time</span></div>
+                                        <span style="font-size: 0.6rem; opacity: 0.7;">(Low Implementation Cost)</span>
+                                    </div>
+                                </div>
+                                <span class="axis-label">Proposed Action</span>
+                            </div>
+                        </div>
+                        
+                        <p style="margin-top: 2rem; font-size: 0.75rem; opacity: 0.8; color: var(--success); text-align: center;">
+                            *Hover over bars for exact data impact.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 4rem 0; text-align: center; border-top: 1px solid var(--border); background: #0a0c0f;">
+        <div class="container">
+            <div class="nav-brand" style="margin-bottom: 1rem; font-size: 1.2rem;">The Politics of Quiet</div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 2;">
+                Strategic Proposal for Project 3 • WRIT 1301<br>
+                Primary Sources: 
+                <a class="footer-link" href="https://doi.org/10.26650/JGEOG2023-1276043" target="_blank">Samuel et al. (2023)</a> •
+                <a class="footer-link" href="https://doi.org/10.1086/697062" target="_blank">Cardoso (2018)</a> •
+                <a class="footer-link" href="https://doi.org/10.1121/10.0023229" target="_blank">Chung & To (2023)</a> •
+                <a class="footer-link" href="https://doi.org/10.4103/1463-1741.59994" target="_blank">Bronzaft (2010)</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const offset = 150; 
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= (sectionTop - offset)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ⚠️ AUDIO SETUP: Replace URL below with your local file 'noise_sample.mp3'
+        // Currently using a placeholder URL for demonstration.
+        const audioFile = new Audio('https://actions.google.com/sounds/v1/ambiences/city_street_traffic.ogg'); 
+
+        audioFile.onended = function() {
+            const visualizer = document.getElementById('visualizer');
+            const btn = document.getElementById('playBtn');
+            visualizer.classList.remove('playing');
+            btn.innerText = "Play Audio";
+            btn.style.color = "var(--text-muted)";
+            btn.style.borderColor = "var(--text-muted)";
+        };
+
+        function toggleAudio() {
+            const visualizer = document.getElementById('visualizer');
+            const btn = document.getElementById('playBtn');
+            
+            if (audioFile.paused) {
+                audioFile.play().catch(error => {
+                    alert("Please ensure audio file is present.");
+                    console.log(error);
+                });
+                visualizer.classList.add('playing');
+                btn.innerText = "Stop Audio";
+                btn.style.color = "var(--danger)";
+                btn.style.borderColor = "var(--danger)";
+            } else {
+                audioFile.pause();
+                visualizer.classList.remove('playing');
+                btn.innerText = "Play Audio";
+                btn.style.color = "var(--text-muted)";
+                btn.style.borderColor = "var(--text-muted)";
+            }
+        }
+    </script>
+
+</body>
+</html>
